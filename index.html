@@ -290,6 +290,7 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
 .modes input:checked + span{background:var(--red);color:var(--peach)}
 .modes input:focus-visible + span{outline:3px dashed var(--red);outline-offset:3px}
 .form-error{color:var(--red-deep);font-weight:700;font-size:15px}
+[hidden]{display:none!important}
 .invalid{border-color:var(--red-deep)!important;box-shadow:0 0 0 3px rgba(196,20,27,.25)}
 
 /* Aparición al hacer scroll (solo si hay JS) */
@@ -372,7 +373,7 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
       <p class="lead">Carne de res asada al carbón, pan suavecito y doradito, y todo el sabor que se te antoja. Jugosas por dentro, krispy por fuera.</p>
       <div class="ctas">
         <a class="btn btn-red" href="#menu">Arma tu pedido</a>
-        <a class="btn btn-ghost" href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%94" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        <a class="btn btn-ghost" href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
       </div>
     </div>
     <div class="hero-art">
@@ -522,7 +523,7 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
       <div class="hours">
         <div><span>Martes a domingo</span><span>2:00 pm – 10:30 pm</span></div>
         <div><span>Lunes</span><span>Descansamos</span></div>
-        <div><span>WhatsApp</span><span><a href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%94" target="_blank" rel="noopener">461 318 2217</a></span></div>
+        <div><span>WhatsApp</span><span><a href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">461 318 2217</a></span></div>
       </div>
       <p class="addr">📍 Paseo del Bajío esquina con Magnolia,<br>Jardines de Celaya · Celaya, Gto.</p>
       <div class="ctas">
@@ -545,14 +546,14 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
       <p class="foot-info">Stylish &amp; Cool Grilled Burgers<br>Paseo del Bajío esq. Magnolia, Jardines de Celaya<br>Martes a domingo · 2:00 pm – 10:30 pm</p>
       <div class="social">
         <a href="https://www.instagram.com/mr.jelly_burgers/" target="_blank" rel="noopener" aria-label="Instagram de Mr. Jelly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-        <a href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%94" target="_blank" rel="noopener" aria-label="WhatsApp de Mr. Jelly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/></svg></a>
+        <a href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" aria-label="WhatsApp de Mr. Jelly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/></svg></a>
       </div>
     </div>
     <p class="legal">© 2026 Mr. Jelly · CYA established krispy and crunchy · Juicy since 2023 · Celaya, Guanajuato</p>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%94" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+<a class="wa-float" href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/></svg><span>WhatsApp</span>
 </a>
 
@@ -581,7 +582,7 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
     <button class="order-toggle" id="order-toggle" aria-expanded="false" aria-controls="order-panel">
       <span class="ink m-burgo"></span><span class="count" id="order-count" aria-live="polite">0</span><span>Tu pedido</span>
     </button>
-    <a class="btn btn-peach" id="order-send" href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%94" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <a class="btn btn-peach" id="order-send" href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
   </div>
 </div>
 
@@ -672,10 +673,10 @@ function clean(s){ return s.replace(/\s+/g,' ').trim(); }
 function mode(){ var r = document.querySelector('input[name="o-mode"]:checked'); return r ? r.value : ''; }
 function updateLink(){
   var names = Object.keys(cart);
-  if(!names.length){ sendEl.href = WA + encodeURIComponent('¡Hola Mr. Jelly! Quiero hacer un pedido 🍔'); return; }
+  if(!names.length){ sendEl.href = WA + encodeURIComponent('¡Hola Mr. Jelly! Quiero hacer un pedido'); return; }
   var m = mode(), msg = '¡Hola Mr. Jelly! Quiero pedir:\n' + names.map(function(n){ return '• '+cart[n]+' × '+n; }).join('\n') +
-    '\n\n👤 Nombre: ' + clean(nameEl.value) + '\n🛵 Pedido: ' + m +
-    (m==='A domicilio' ? '\n📍 Dirección: ' + clean(addrEl.value) : '') +
+    '\n\nNombre: ' + clean(nameEl.value) + '\nPedido: ' + m +
+    (m==='A domicilio' ? '\nDirección: ' + clean(addrEl.value) : '') +
     '\n\n¿Me confirman el total, porfa?';
   sendEl.href = WA + encodeURIComponent(msg);
 }
