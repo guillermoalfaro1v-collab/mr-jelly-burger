@@ -278,6 +278,11 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
 .order-panel ul{list-style:none}
 .order-panel .row{transform:none;font-size:18px;min-height:44px}
 .order-panel .clear{margin-top:.8rem;font-size:14px;text-decoration:underline;color:var(--red)}
+.order-panel .item{padding-bottom:.35rem}
+.order-panel .item + .item{border-top:2px dotted rgba(237,28,36,.35);padding-top:.25rem}
+.note-btn{font-size:14px;font-weight:500;color:var(--red);text-decoration:underline;text-underline-offset:3px;padding:.1em 0 .3em}
+.note-in{font:inherit;font-size:16px;color:var(--ink);background:var(--cream);border:2px solid var(--red);border-radius:12px;padding:.4em .7em;width:100%;margin:.1rem 0 .4rem}
+.note-in:focus{outline:3px dashed var(--red);outline-offset:2px}
 .order-form{margin-top:1rem;padding-top:1rem;border-top:4px dotted var(--red);display:grid;gap:.9rem}
 .field{display:grid;gap:.4rem;border:0;min-width:0}
 .field > span,.field legend{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--red);font-size:16px;padding:0}
@@ -639,13 +644,13 @@ build(MENU,'menu-grid',true);
 build(COMBOS,'combo-grid',false);
 
 // Pedido
-var cart = {};
+var cart = {}, notes = {};  // notes: indicaciones por producto (ej. "sin cebolla")
 var listEl = document.getElementById('order-list'), countEl = document.getElementById('order-count'),
     sendEl = document.getElementById('order-send'), orderEl = document.getElementById('order'),
     toggleEl = document.getElementById('order-toggle');
 function change(name, d){
   cart[name] = Math.max(0,(cart[name]||0)+d);
-  if(!cart[name]) delete cart[name];
+  if(!cart[name]){ delete cart[name]; delete notes[name]; }
   render(name);
 }
 function render(changed){
@@ -657,8 +662,11 @@ function render(changed){
     if(changed && q.dataset.n===changed && v){ q.classList.remove('pop'); void q.offsetWidth; q.classList.add('pop'); }
   });
   listEl.innerHTML = names.map(function(n){
-    return '<li class="row"><span>'+esc(n)+'</span><span class="lead-dots"></span>'+
-      '<span class="qty" data-n="'+esc(n)+'" data-q="'+cart[n]+'"><button class="minus" aria-label="Quitar uno: '+esc(n)+'">−</button><b>'+cart[n]+'</b><button class="plus" aria-label="Agregar: '+esc(n)+'">+</button></span></li>';
+    return '<li class="item"><div class="row"><span>'+esc(n)+'</span><span class="lead-dots"></span>'+
+      '<span class="qty" data-n="'+esc(n)+'" data-q="'+cart[n]+'"><button class="minus" aria-label="Quitar uno: '+esc(n)+'">−</button><b>'+cart[n]+'</b><button class="plus" aria-label="Agregar: '+esc(n)+'">+</button></span></div>'+
+      (n in notes
+        ? '<input class="note-in" data-n="'+esc(n)+'" type="text" maxlength="80" value="'+esc(notes[n])+'" placeholder="Ej. sin cebolla, sin jitomate" aria-label="Indicaciones para '+esc(n)+'">'
+        : '<button class="note-btn" data-note="'+esc(n)+'">+ ¿Quitar o cambiar algo?</button>')+'</li>';
   }).join('');
   countEl.textContent = total;
   if(changed){ countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop'); }
@@ -674,7 +682,7 @@ function mode(){ var r = document.querySelector('input[name="o-mode"]:checked');
 function updateLink(){
   var names = Object.keys(cart);
   if(!names.length){ sendEl.href = WA + encodeURIComponent('¡Hola Mr. Jelly! Quiero hacer un pedido'); return; }
-  var m = mode(), msg = '¡Hola Mr. Jelly! Quiero pedir:\n' + names.map(function(n){ return '• '+cart[n]+' × '+n; }).join('\n') +
+  var m = mode(), msg = '¡Hola Mr. Jelly! Quiero pedir:\n' + names.map(function(n){ var t = clean(notes[n]||''); return '• '+cart[n]+' × '+n + (t ? ' ('+t+')' : ''); }).join('\n') +
     '\n\nNombre: ' + clean(nameEl.value) + '\nPedido: ' + m +
     (m==='A domicilio' ? '\nDirección: ' + clean(addrEl.value) : '') +
     '\n\n¿Me confirman el total, porfa?';
@@ -716,7 +724,21 @@ toggleEl.addEventListener('click', function(){
   var open = orderEl.classList.toggle('open');
   toggleEl.setAttribute('aria-expanded', open);
 });
-document.getElementById('order-clear').addEventListener('click', function(){ cart = {}; render(); });
+document.getElementById('order-clear').addEventListener('click', function(){ cart = {}; notes = {}; render(); });
+// Indicaciones por producto
+listEl.addEventListener('click', function(e){
+  var b = e.target.closest('[data-note]');
+  if(!b) return;
+  var n = b.dataset.note;
+  notes[n] = '';
+  render();
+  listEl.querySelectorAll('.note-in').forEach(function(i){ if(i.dataset.n === n) i.focus(); });
+});
+listEl.addEventListener('input', function(e){
+  if(!e.target.classList.contains('note-in')) return;
+  notes[e.target.dataset.n] = e.target.value;
+  updateLink();
+});
 
 // ¿Abierto ahorita? Hora de Celaya: martes a domingo, 14:00 a 22:30
 (function(){
