@@ -100,7 +100,7 @@ nav .btn{font-size:15px;padding:.55em 1.15em;box-shadow:3px 3px 0 var(--red-deep
 .hero-art{position:relative;width:min(100%,470px);margin:0 auto;aspect-ratio:1}
 .plate-shadow{position:absolute;inset:6% -2% -6% 8%;border-radius:50%}
 .plate{position:absolute;inset:4%;border-radius:50%;overflow:hidden;border:6px solid var(--red);background:var(--char)}
-.plate img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.plate img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
 .ring{position:absolute;inset:-5%;animation:spin 40s linear infinite}
 .ring text{font-family:var(--display);font-size:15.5px;letter-spacing:5.2px;fill:var(--red)}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -368,7 +368,7 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
         <defs><path id="ringp" d="M200,200 m-188,0 a188,188 0 1,1 376,0 a188,188 0 1,1 -376,0"/></defs>
         <text><textPath href="#ringp" textLength="1170" lengthAdjust="spacing">STYLISH &amp; COOL GRILLED BURGERS ✦ JUICY SINCE 2023 ✦ KRISPY &amp; CRUNCHY ✦</textPath></text>
       </svg>
-      <div class="plate"><img src="https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?w=1100&q=80&auto=format&fit=crop" alt="Hamburguesa al carbón con tocino crujiente y queso derretido" fetchpriority="high"></div>
+      <div class="plate"><img src="img/hero-classic.webp" width="1000" height="1000" alt="MJ Classic: carne al carbón con queso derretido, lechuga, jitomate y cebolla" fetchpriority="high"></div>
       <div class="seal hero-seal"><div>100%<small>al carbón</small></div></div>
       <div class="hero-jelly" role="img" aria-label="Mr. Jelly saludando"><span class="sil"></span><span class="ink m-jelly"></span></div>
       <i class="spark" style="--s:54px;left:-2%;top:6%"></i>
@@ -431,21 +431,39 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
     <div class="cards">
       <article class="card reveal">
         <div class="seal">La consen&shy;tida</div>
-        <div class="card-img"><img src="https://images.unsplash.com/photo-1610970878459-a0e464d7592b?w=800&q=75&auto=format&fit=crop" alt="Hamburguesa Classic con una carne, queso, lechuga, jitomate, cebolla y pepinillos" loading="lazy"></div>
+        <div class="card-img"><img src="img/classic.webp" width="800" height="800" alt="MJ Classic con carne al carbón, queso derretido, lechuga, jitomate y cebolla" loading="lazy"></div>
         <div class="card-body"><h3>MJ Classic</h3><p>La de siempre, la que nunca falla. Carne al carbón, queso derretido y sus verduritas.</p>
           <button class="btn btn-red" data-add="Burger Classic">Agregar +</button></div>
       </article>
       <article class="card reveal">
-        <div class="seal">Buen diente</div>
-        <div class="card-img"><img src="https://images.unsplash.com/photo-1713330801172-03f8d1c0dde7?w=800&q=75&auto=format&fit=crop" alt="Hamburguesa doble carne con doble queso, lechuga y jitomate" loading="lazy"></div>
-        <div class="card-body"><h3>Doble Carne</h3><p>Dos carnes al carbón para cuando el hambre viene en serio. Nomás pa’ valientes.</p>
-          <button class="btn btn-red" data-add="Doble Carne Burger">Agregar +</button></div>
+        <div class="seal">Dulce y ahumada</div>
+        <div class="card-img"><img src="img/hawaiana.webp" width="800" height="866" alt="Burger Hawaiana con piña asada, queso derretido y lechuga" loading="lazy"></div>
+        <div class="card-body"><h3>Hawaiana</h3><p>Carne al carbón con piña asada y queso derretido. Lo dulce y lo ahumado en una sola mordida.</p>
+          <button class="btn btn-red" data-add="Burger Hawaiana">Agregar +</button></div>
+      </article>
+      <article class="card reveal">
+        <div class="seal">Bien fresca</div>
+        <div class="card-img"><img src="img/aguacate.webp" width="800" height="1067" alt="Burgers de aguacate en la parrilla con aguacate en rebanadas, lechuga y queso" loading="lazy"></div>
+        <div class="card-body"><h3>Aguacate</h3><p>Carne al carbón, queso y un buen de aguacate en rebanadas. Fresca y bien servida.</p>
+          <button class="btn btn-red" data-add="Burger Aguacate">Agregar +</button></div>
       </article>
       <article class="card reveal">
         <div class="seal">Bien krispy</div>
-        <div class="card-img"><img src="https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?w=800&q=75&auto=format&fit=crop" alt="Hamburguesa de tocino crujiente con queso derretido" loading="lazy"></div>
-        <div class="card-body"><h3>Tocino</h3><p>Carne al carbón con tocino bien crujiente. Krispy &amp; crunchy, como debe ser.</p>
-          <button class="btn btn-red" data-add="Burger Tocino">Agregar +</button></div>
+        <div class="card-img"><img src="img/boneless.webp" width="800" height="831" alt="Boneless Burger con boneless bañados en salsa, queso derretido y lechuga" loading="lazy"></div>
+        <div class="card-body"><h3>Boneless Burger</h3><p>Boneless bañados en salsa, queso derretido y lechuga. Krispy &amp; crunchy, como debe ser.</p>
+          <button class="btn btn-red" data-add="Boneless Burger">Agregar +</button></div>
+      </article>
+      <article class="card reveal">
+        <div class="seal">Jumbo</div>
+        <div class="card-img"><img src="img/hocho.webp" width="800" height="1067" alt="Hocho jumbo con salchicha asada, cebolla, jitomate, catsup, mostaza y mayonesa" loading="lazy"></div>
+        <div class="card-body"><h3>Hocho Jumbo</h3><p>Salchicha jumbo asada con todo: cebolla, jitomate, catsup, mostaza y mayo. De pavo o de res.</p>
+          <button class="btn btn-red" data-add="Hocho Res Jumbo">Agregar de res +</button></div>
+      </article>
+      <article class="card reveal">
+        <div class="seal">Pa’ acom&shy;pañar</div>
+        <div class="card-img"><img src="img/papas.webp" width="800" height="800" alt="Orden de papas a la francesa doraditas" loading="lazy"></div>
+        <div class="card-body"><h3>Papas</h3><p>Papas a la francesa doraditas y crujientes. La pareja perfecta de cualquier burger.</p>
+          <button class="btn btn-red" data-add="Papas a la francesa">Agregar +</button></div>
       </article>
     </div>
 
