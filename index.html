@@ -278,6 +278,19 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
 .order-panel ul{list-style:none}
 .order-panel .row{transform:none;font-size:18px;min-height:44px}
 .order-panel .clear{margin-top:.8rem;font-size:14px;text-decoration:underline;color:var(--red)}
+.order-form{margin-top:1rem;padding-top:1rem;border-top:4px dotted var(--red);display:grid;gap:.9rem}
+.field{display:grid;gap:.4rem;border:0;min-width:0}
+.field > span,.field legend{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--red);font-size:16px;padding:0}
+.field input[type=text],.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--cream);border:3px solid var(--red);border-radius:14px;padding:.55em .8em;width:100%;resize:vertical}
+.field input[type=text]:focus,.field textarea:focus{outline:3px dashed var(--red);outline-offset:2px}
+.modes{display:flex;flex-wrap:wrap;gap:.5rem}
+.modes label{cursor:pointer}
+.modes input{position:absolute;opacity:0;pointer-events:none}
+.modes span{display:inline-block;font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:var(--red);border:3px solid var(--red);border-radius:999px;padding:.45em .9em;background:var(--cream)}
+.modes input:checked + span{background:var(--red);color:var(--peach)}
+.modes input:focus-visible + span{outline:3px dashed var(--red);outline-offset:3px}
+.form-error{color:var(--red-deep);font-weight:700;font-size:15px}
+.invalid{border-color:var(--red-deep)!important;box-shadow:0 0 0 3px rgba(196,20,27,.25)}
 
 /* Aparición al hacer scroll (solo si hay JS) */
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -548,6 +561,21 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
     <h3>Tu pedido</h3>
     <ul id="order-list"></ul>
     <button class="clear" id="order-clear">Vaciar pedido</button>
+    <div class="order-form" id="order-form">
+      <label class="field"><span>¿A nombre de quién?</span>
+        <input id="o-name" type="text" maxlength="40" autocomplete="given-name" placeholder="Tu nombre"></label>
+      <fieldset class="field">
+        <legend>¿Cómo lo quieres?</legend>
+        <div class="modes">
+          <label><input type="radio" name="o-mode" value="A domicilio"><span>A domicilio</span></label>
+          <label><input type="radio" name="o-mode" value="Para comer aquí"><span>Comer aquí</span></label>
+          <label><input type="radio" name="o-mode" value="Para recoger"><span>Para recoger</span></label>
+        </div>
+      </fieldset>
+      <label class="field" id="o-addr-wrap" hidden><span>¿A dónde te lo llevamos?</span>
+        <textarea id="o-addr" rows="2" maxlength="160" autocomplete="street-address" placeholder="Calle, número, colonia y alguna referencia"></textarea></label>
+      <p class="form-error" id="o-error" role="alert" hidden></p>
+    </div>
   </div>
   <div class="order-bar">
     <button class="order-toggle" id="order-toggle" aria-expanded="false" aria-controls="order-panel">
@@ -635,9 +663,48 @@ function render(changed){
   if(changed){ countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop'); }
   document.body.classList.toggle('has-order', total>0);
   if(!total){ orderEl.classList.remove('open'); toggleEl.setAttribute('aria-expanded','false'); }
-  var msg = '¡Hola Mr. Jelly! Quiero pedir:\n' + names.map(function(n){ return '• '+cart[n]+' × '+n; }).join('\n') + '\n\n¿Me confirman el total, porfa?';
-  sendEl.href = WA + encodeURIComponent(total ? msg : '¡Hola Mr. Jelly! Quiero hacer un pedido 🍔');
+  updateLink();
 }
+// Datos del cliente: nombre, tipo de pedido y dirección (solo a domicilio)
+var nameEl = document.getElementById('o-name'), addrEl = document.getElementById('o-addr'),
+    addrWrap = document.getElementById('o-addr-wrap'), errEl = document.getElementById('o-error');
+function clean(s){ return s.replace(/\s+/g,' ').trim(); }
+function mode(){ var r = document.querySelector('input[name="o-mode"]:checked'); return r ? r.value : ''; }
+function updateLink(){
+  var names = Object.keys(cart);
+  if(!names.length){ sendEl.href = WA + encodeURIComponent('¡Hola Mr. Jelly! Quiero hacer un pedido 🍔'); return; }
+  var m = mode(), msg = '¡Hola Mr. Jelly! Quiero pedir:\n' + names.map(function(n){ return '• '+cart[n]+' × '+n; }).join('\n') +
+    '\n\n👤 Nombre: ' + clean(nameEl.value) + '\n🛵 Pedido: ' + m +
+    (m==='A domicilio' ? '\n📍 Dirección: ' + clean(addrEl.value) : '') +
+    '\n\n¿Me confirman el total, porfa?';
+  sendEl.href = WA + encodeURIComponent(msg);
+}
+function missing(){
+  if(!clean(nameEl.value)) return [nameEl, 'Escribe tu nombre para identificar tu pedido.'];
+  if(!mode()) return [document.querySelector('.modes'), 'Elige si lo quieres a domicilio, para comer aquí o para recoger.'];
+  if(mode()==='A domicilio' && clean(addrEl.value).length < 8) return [addrEl, 'Escribe la dirección para llevarte tu pedido.'];
+  return null;
+}
+function clearError(){ errEl.hidden = true; document.querySelectorAll('.invalid').forEach(function(x){ x.classList.remove('invalid'); }); }
+document.getElementById('order-form').addEventListener('input', function(){
+  addrWrap.hidden = mode() !== 'A domicilio';
+  clearError(); updateLink();
+});
+document.getElementById('order-form').addEventListener('change', function(){
+  addrWrap.hidden = mode() !== 'A domicilio';
+  clearError(); updateLink();
+});
+sendEl.addEventListener('click', function(e){
+  if(!Object.keys(cart).length) return;
+  var m = missing();
+  if(!m){ updateLink(); return; }
+  e.preventDefault();
+  orderEl.classList.add('open'); toggleEl.setAttribute('aria-expanded','true');
+  errEl.textContent = m[1]; errEl.hidden = false;
+  m[0].classList.add('invalid');
+  m[0].scrollIntoView({block:'nearest'});
+  if(m[0].focus && m[0].tagName !== 'DIV') m[0].focus(); else document.querySelector('.modes input').focus();
+});
 document.addEventListener('click', function(e){
   var b = e.target.closest('.plus,.minus,[data-add]');
   if(!b) return;
