@@ -298,6 +298,47 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
 [hidden]{display:none!important}
 .invalid{border-color:var(--red-deep)!important;box-shadow:0 0 0 3px rgba(196,20,27,.25)}
 
+/* Precios */
+.price{flex:none;background:var(--red);color:#fff;font-family:var(--display);font-size:21px;line-height:1;padding:.4em .6em;border-radius:.5em;transform:skewX(-6deg);white-space:nowrap}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.row .cost{font-weight:400;flex:none}
+.row > span:not(.qty):not(.num):not(.lead-dots){line-height:1.15}
+.row small{font-size:.7em;letter-spacing:.03em;white-space:nowrap}
+.cards + .mega{margin-bottom:54px}
+.mega{position:relative;background:var(--cream);border:4px solid var(--red);border-radius:30px;box-shadow:12px 12px 0 var(--red);padding:clamp(26px,4vw,48px);text-align:center}
+.crown{width:104px;fill:var(--red);display:block;margin:0 auto -6px}
+.mega h3{font-size:clamp(50px,9vw,104px);line-height:1;color:var(--red);transform:rotate(-2deg)}
+.mega h3 em{font-style:normal;display:inline-block;background:var(--red);color:var(--cream);padding:.04em .2em .08em;border-radius:.14em}
+.mega-sub{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;color:var(--red);margin:1.2rem 0 .9rem}
+.mega-ing{font-family:var(--display);text-transform:uppercase;color:var(--red);background:var(--peach);border-radius:20px;padding:.8em 1em;font-size:clamp(16px,2vw,23px);max-width:760px;margin:0 auto 1.6rem}
+.mega-buy{display:grid;grid-template-columns:1fr 1fr;max-width:760px;margin:0 auto}
+.mega-buy > div{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:0 14px}
+.mega-buy > div + div{border-left:5px dotted var(--red)}
+.mega-buy b{font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,68px);line-height:1;color:var(--red)}
+.mega-buy span{font-weight:500;flex:1}
+.mega .btn,.family .btn{font-size:15px}
+.boneless{margin-top:54px}
+.block-title{font-size:clamp(38px,6vw,72px);line-height:1;color:var(--red);margin-bottom:.5em;transform:skewX(-6deg);transform-origin:left}
+.boneless ul{list-style:none}
+.boneless .row{min-height:62px}
+.sauces{margin-top:1.4rem;border-top:5px dotted var(--red);padding-top:1.2rem}
+.sauces h4{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--red);font-size:24px;margin-bottom:.6rem}
+.sauces ul{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem}
+.sauces li{display:flex;align-items:center;gap:.45rem;font-weight:500}
+.sauces li::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--c);border:3px solid var(--ink)}
+.family img{width:100%;height:auto;border-radius:20px;border:4px solid var(--red);margin-bottom:1rem}
+.family h3{font-size:clamp(26px,3vw,36px);line-height:1.05}
+.family .price{font-size:28px}
+.family ul{margin:.8rem 0}
+.family li::before{content:"✦";color:var(--red);margin-right:.5em}
+.family .for{font-family:var(--display);text-transform:uppercase;color:var(--red);margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.15rem 0 .45rem}
+.chips button{font-size:14px;font-weight:500;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:.3em .8em;min-height:36px}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff}
+.total{display:flex;align-items:center;gap:.5em;margin-top:.6rem;padding-top:.6rem;border-top:4px dotted var(--red);font-family:var(--display);text-transform:uppercase;font-size:22px;color:var(--red)}
+.total .lead-dots{flex:1}
+.total b{font-weight:400}
+.total-note{font-size:14px}
 /* Aparición al hacer scroll (solo si hay JS) */
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
@@ -310,6 +351,7 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
   .cards,.chars{max-width:440px;margin-inline:auto}
   .cards{margin-bottom:44px}
   .paper-grid,.combos-grid{grid-template-columns:1fr}
+  .sauces{padding-bottom:26px}
   .paper-col + .paper-col,.combos-grid > div + div{border-left:0;padding-left:0;border-top:5px dotted var(--red);padding-top:26px}
   .combos-grid > div + div{border-top-color:var(--peach);margin-top:22px}
   .visit .wrap{grid-template-columns:1fr}
@@ -320,6 +362,11 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
   .btn{font-size:16px}
   .hero-word{width:86vw}
   .badge{display:none}
+  .mega-buy{grid-template-columns:1fr;gap:22px}
+  .mega-buy > div + div{border-left:0;border-top:5px dotted var(--red);padding-top:22px}
+  .mega .spark,.bar-word{display:none}
+  #bar-total{font-size:20px}
+  .row small{display:block;white-space:normal}
   .combos-top{grid-template-columns:1fr}
   .combo-art{display:none}
   .cat ul::before{left:-10px}
@@ -361,6 +408,7 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
     <a href="#top" aria-label="Mr. Jelly, inicio"><span class="ink m-word nav-logo"></span></a>
     <ul class="nav-links">
       <li><a href="#menu">Menú</a></li>
+      <li><a href="#boneless">Boneless</a></li>
       <li><a href="#combos">Combos</a></li>
       <li><a href="#carbon">Al carbón</a></li>
       <li><a href="#local">Cáele</a></li>
@@ -451,45 +499,74 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
       <article class="card reveal">
         <div class="seal">La consen&shy;tida</div>
         <div class="card-img"><img src="img/classic.webp" width="800" height="800" alt="MJ Classic con carne al carbón, queso derretido, lechuga, jitomate y cebolla" loading="lazy"></div>
-        <div class="card-body"><h3>MJ Classic</h3><p>La de siempre, la que nunca falla. Carne al carbón, queso derretido y sus verduritas.</p>
+        <div class="card-body"><div class="card-top"><h3>MJ Classic</h3><span class="price">$75</span></div><p>La de siempre, la que nunca falla. Carne al carbón, queso derretido y sus verduritas.</p>
           <button class="btn btn-red" data-add="Burger Classic">Agregar +</button></div>
       </article>
       <article class="card reveal">
         <div class="seal">Dulce y ahumada</div>
         <div class="card-img"><img src="img/hawaiana.webp" width="800" height="866" alt="Burger Hawaiana con piña asada, queso derretido y lechuga" loading="lazy"></div>
-        <div class="card-body"><h3>Hawaiana</h3><p>Carne al carbón con piña asada y queso derretido. Lo dulce y lo ahumado en una sola mordida.</p>
+        <div class="card-body"><div class="card-top"><h3>Hawaiana</h3><span class="price">$95</span></div><p>Carne al carbón con piña asada y queso derretido. Lo dulce y lo ahumado en una sola mordida.</p>
           <button class="btn btn-red" data-add="Burger Hawaiana">Agregar +</button></div>
       </article>
       <article class="card reveal">
         <div class="seal">Bien fresca</div>
         <div class="card-img"><img src="img/aguacate.webp" width="800" height="1067" alt="Burgers de aguacate en la parrilla con aguacate en rebanadas, lechuga y queso" loading="lazy"></div>
-        <div class="card-body"><h3>Aguacate</h3><p>Carne al carbón, queso y un buen de aguacate en rebanadas. Fresca y bien servida.</p>
+        <div class="card-body"><div class="card-top"><h3>Aguacate</h3><span class="price">$95</span></div><p>Carne al carbón, queso y un buen de aguacate en rebanadas. Fresca y bien servida.</p>
           <button class="btn btn-red" data-add="Burger Aguacate">Agregar +</button></div>
       </article>
       <article class="card reveal">
         <div class="seal">Bien krispy</div>
         <div class="card-img"><img src="img/boneless.webp" width="800" height="831" alt="Boneless Burger con boneless bañados en salsa, queso derretido y lechuga" loading="lazy"></div>
-        <div class="card-body"><h3>Boneless Burger</h3><p>Boneless bañados en salsa, queso derretido y lechuga. Krispy &amp; crunchy, como debe ser.</p>
+        <div class="card-body"><div class="card-top"><h3>Boneless Burger</h3><span class="price">$95</span></div><p>Boneless bañados en salsa, queso derretido y lechuga. Krispy &amp; crunchy, como debe ser.</p>
           <button class="btn btn-red" data-add="Boneless Burger">Agregar +</button></div>
       </article>
       <article class="card reveal">
         <div class="seal">Jumbo</div>
-        <div class="card-img"><img src="img/hocho.webp" width="800" height="1067" alt="Hocho jumbo con salchicha asada, cebolla, jitomate, catsup, mostaza y mayonesa" loading="lazy"></div>
-        <div class="card-body"><h3>Hocho Jumbo</h3><p>Salchicha jumbo asada con todo: cebolla, jitomate, catsup, mostaza y mayo. De pavo o de res.</p>
-          <button class="btn btn-red" data-add="Hocho Res Jumbo">Agregar de res +</button></div>
+        <div class="card-img"><img src="img/hocho.webp" width="800" height="1067" alt="Hot dog jumbo con salchicha asada, cebolla, jitomate, catsup, mostaza y mayonesa" loading="lazy"></div>
+        <div class="card-body"><div class="card-top"><h3>Hot Dog Jumbo</h3><span class="price">$75</span></div><p>Salchicha jumbo asada con todo: cebolla, jitomate, catsup, mostaza y mayo. De res $75 o de pavo $65.</p>
+          <button class="btn btn-red" data-add="Hot Dog Jumbo de res">Agregar de res +</button></div>
       </article>
       <article class="card reveal">
         <div class="seal">Pa’ acom&shy;pañar</div>
         <div class="card-img"><img src="img/papas.webp" width="800" height="800" alt="Orden de papas a la francesa doraditas" loading="lazy"></div>
-        <div class="card-body"><h3>Papas</h3><p>Papas a la francesa doraditas y crujientes. La pareja perfecta de cualquier burger.</p>
-          <button class="btn btn-red" data-add="Papas a la francesa">Agregar +</button></div>
+        <div class="card-body"><div class="card-top"><h3>Papas</h3><span class="price">Desde $45</span></div><p>Papas a la francesa doraditas y crujientes. Chica $45, mediana $55 o grande $65.</p>
+          <button class="btn btn-red" data-add="Papas a la francesa chica">Agregar chica +</button></div>
       </article>
+    </div>
+
+    <div class="mega reveal" id="mega">
+      <i class="spark" style="--s:54px;left:4%;top:34px"></i>
+      <i class="spark" style="--s:34px;right:5%;top:60px;--d:-1.3s"></i>
+      <svg class="crown" viewBox="0 0 120 64" aria-hidden="true"><path d="M18 60 10 22q12 14 26 8Q50 24 60 10q10 14 24 20 14 6 26-8l-8 38q-42-8-84 0z"/><circle cx="10" cy="16" r="8"/><circle cx="60" cy="8" r="8"/><circle cx="110" cy="16" r="8"/></svg>
+      <h3 class="inked"><em>Mega</em> Burger</h3>
+      <p class="mega-sub">Nuestra burger estrella</p>
+      <p class="mega-ing">Doble carne • Queso amarillo • Queso suizo<br>Piña • Tocino • Aguacate</p>
+      <div class="mega-buy">
+        <div><b>$155</b><span>Hamburguesa sola</span><button class="btn btn-red" data-add="Mega Burger">Agregar +</button></div>
+        <div><b>$205</b><span>Combo: hamburguesa + papas + refresco</span><button class="btn btn-red" data-add="Combo Mega Burger">Agregar combo +</button></div>
+      </div>
     </div>
 
     <div class="paper reveal">
       <i class="spark" style="--s:44px;right:26px;top:22px"></i>
       <i class="spark" style="--s:26px;left:22px;bottom:26px;--d:-1.5s"></i>
       <div class="paper-grid" id="menu-grid"></div>
+    </div>
+
+    <div class="paper boneless reveal" id="boneless">
+      <h3 class="block-title inked">MJ Boneless</h3>
+      <div class="paper-grid">
+        <div class="paper-col"><div id="boneless-grid"></div>
+          <div class="sauces"><h4>Elige tu salsa</h4><ul><li style="--c:#E8501C">Búfalo</li><li style="--c:#4A1712">BBQ</li><li style="--c:#F2A516">Mango habanero</li><li style="--c:#EFE0BD">Ajo</li><li style="--c:#E79A4B">Chipotle</li></ul></div>
+        </div>
+        <div class="paper-col family">
+          <img src="img/combo-familiar.webp" width="578" height="344" alt="Combo familiar: canasta de boneless con papas, refresco de 2 litros y dos aderezos" loading="lazy">
+          <div class="card-top"><h3>Combo Familiar</h3><span class="price">$499</span></div>
+          <ul><li>1 kg de boneless</li><li>300 g de papas</li><li>Refresco de 2 litros</li><li>3 salsas a elegir</li><li>2 aderezos ranch</li></ul>
+          <p class="for">Para 3 – 4 personas</p>
+          <button class="btn btn-red" data-add="Combo Familiar de boneless">Agregar +</button>
+        </div>
+      </div>
     </div>
 
     <div class="combos reveal" id="combos">
@@ -500,7 +577,7 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
         <span class="ink m-cup combo-art" role="img" aria-label="La Pirata, el vaso con garfio"></span>
       </div>
       <div class="combos-grid" id="combo-grid"></div>
-      <p class="includes">✦ Los combos Hocho y Boneless incluyen una orden de papas o aros y 1 refresco.</p>
+      <p class="includes">✦ Todos estos combos incluyen media orden de papas o media orden de aros y la bebida.</p>
     </div>
   </div>
 </section>
@@ -514,7 +591,7 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
     <div class="chars">
       <div class="char reveal"><div class="char-art"><span class="ink m-jelly"></span></div><h3>Mr. Jelly</h3><div class="role">El jefe</div><p>Copete impecable, guiño de compa y bien clavado con el carbón. Si no sale jugosa, no sale.</p></div>
       <div class="char reveal"><div class="char-art"><span class="ink m-burgo"></span></div><h3>Mr. Burgo</h3><div class="role">La estrella</div><p>Gorra, paso firme y siempre listo para brincar de la parrilla a tu mesa.</p></div>
-      <div class="char reveal"><div class="char-art"><span class="ink m-cup"></span></div><h3>La Pirata</h3><div class="role">Refrescos, aguas y malteadas</div><p>Garfio, bandera y una malteada bien fría para apagar el fuego del carbón.</p></div>
+      <div class="char reveal"><div class="char-art"><span class="ink m-cup"></span></div><h3>La Pirata</h3><div class="role">Refrescos y aguas frescas</div><p>Garfio, bandera y una bebida bien fría para apagar el fuego del carbón.</p></div>
     </div>
   </div>
 </section>
@@ -566,6 +643,8 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
   <div class="order-panel" id="order-panel">
     <h3>Tu pedido</h3>
     <ul id="order-list"></ul>
+    <p class="total"><span>Total</span><span class="lead-dots"></span><b id="order-total">$0</b></p>
+    <p class="total-note" id="total-note" hidden>No incluye envío. Te lo confirmamos por WhatsApp.</p>
     <button class="clear" id="order-clear">Vaciar pedido</button>
     <div class="order-form" id="order-form">
       <label class="field"><span>¿A nombre de quién?</span>
@@ -585,7 +664,7 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
   </div>
   <div class="order-bar">
     <button class="order-toggle" id="order-toggle" aria-expanded="false" aria-controls="order-panel">
-      <span class="ink m-burgo"></span><span class="count" id="order-count" aria-live="polite">0</span><span>Tu pedido</span>
+      <span class="ink m-burgo"></span><span class="count" id="order-count" aria-live="polite">0</span><span class="bar-word">Tu pedido</span><span id="bar-total"></span>
     </button>
     <a class="btn btn-peach" id="order-send" href="https://wa.me/524613182217?text=%C2%A1Hola%20Mr.%20Jelly%21%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
   </div>
@@ -595,30 +674,40 @@ footer{background:var(--red);color:var(--peach);padding:clamp(46px,6vw,80px) 0 1
 document.documentElement.classList.add('js');
 var WA = 'https://wa.me/524613182217?text=';
 
-// Menú real. Cada artículo: [nombre que se ve, nombre que va en el pedido]
+// Menú real. Cada artículo: [nombre que se ve, nombre que va en el pedido, precio]
+var SALSAS = ['Búfalo','BBQ','Mango habanero','Ajo','Chipotle'], GUARN = ['Con papas','Con aros'];
 var MENU = [
   [
-    {t:'MJ Burgers', items:[['Classic','Burger Classic'],['Hawaiana','Burger Hawaiana'],['Tocino','Burger Tocino'],['Aguacate','Burger Aguacate'],['Hongos','Burger Hongos'],['Boneless Burger','Boneless Burger'],['Aros Burger','Aros Burger'],['Doble Carne Burger','Doble Carne Burger']]},
-    {t:'Hochos Jumbo', items:[['Pavo Jumbo','Hocho Pavo Jumbo'],['Res Jumbo','Hocho Res Jumbo']]},
-    {t:'Tacos', items:[['Chistorra','Taco de chistorra'],['Bistec','Taco de bistec'],['Arrachera','Taco de arrachera']]}
+    {t:'MJ Burgers', items:[['Classic','Burger Classic',75],['Hawaiana','Burger Hawaiana',95],['Tocino','Burger Tocino',95],['Aguacate','Burger Aguacate',95],['Hongos','Burger Hongos',95],['Arrachera','Burger Arrachera',105],['Boneless Burger','Boneless Burger',95],['Aros Burger','Aros Burger',95],['Doble Carne Burger','Doble Carne Burger',115]]},
+    {t:'Hot Dogs Jumbo', items:[['Hot Dog Pavo','Hot Dog Jumbo de pavo',65],['Hot Dog Res','Hot Dog Jumbo de res',75]]}
   ],
   [
-    {t:'Complementos', items:[['Aros de cebolla','Aros de cebolla'],['Papas a la francesa','Papas a la francesa'],['Boneless','Orden de boneless']]},
-    {t:'Bebidas', items:[['Refresco 600 ml','Refresco 600 ml'],['Refresco 400 ml','Refresco 400 ml'],['Agua de horchata','Agua de horchata'],['Agua de jamaica','Agua de jamaica']],
-     note:'Refrescos: Sprite, Coca, Sidral, Fresca, Boing Mango y Boing Guayaba. Aguas de 1 L o ½ L. Nos dices sabor y tamaño por WhatsApp.'},
-    {t:'Malteadas <small>½ L</small>', items:[['Vainilla','Malteada de vainilla'],['Fresa','Malteada de fresa'],['Choco menta','Malteada de choco menta'],['Chocolate','Malteada de chocolate']]}
+    {t:'Tacos y más', items:[['Taco de chistorra','Taco de chistorra',25],['Taco de arrachera','Taco de arrachera',35],['Quesadillas','Quesadilla',35],['Volcanes','Volcán',35],['Gringas','Gringa',65]]},
+    {t:'Extras', items:[['Papas chicas','Papas a la francesa chica',45],['Papas medianas','Papas a la francesa mediana',55],['Papas grandes','Papas a la francesa grande',65],['Aros de cebolla','Aros de cebolla',55]]},
+    {t:'Bebidas', ask:{q:'¿Qué sabor?'}, items:[['Refrescos','Refresco',30],['Aguas frescas','Agua fresca',30]]},
+    {t:'Postres', items:[['Brownie con helado','Brownie con helado',85]]}
   ]
 ];
+var BONELESS = [[
+  {t:'', ask:{q:'¿Qué salsa?',chips:SALSAS}, items:[['Boneless <small>250 g</small>','Boneless 250 g',115],['Boneless + papas','Boneless + papas',135],['Combo Boneless <small>250 g + papas + refresco</small>','Combo Boneless',155]]}
+]];
+var COMBO_ASK = {q:'¿Qué bebida?',chips:GUARN};
 var COMBOS = [
   [
-    {t:'MRJ Combo', big:true, items:[['1 MJ Classic + papas o aros + refresco','MRJ Combo']]},
-    {t:'Special Combos', num:true, items:[['Dulce Hawaiana','Special Combo 1 · Dulce Hawaiana'],['Tocino Crunchy','Special Combo 2 · Tocino Crunchy'],['Burger Aguacate','Special Combo 3 · Burger Aguacate'],['Champix','Special Combo 4 · Champix'],['Aro Burger','Special Combo 5 · Aro Burger'],['Boneless','Special Combo 6 · Boneless']]}
+    {t:'MRJ Combo', ask:COMBO_ASK, items:[['Combo Clásico','Combo Clásico',125]]},
+    {t:'Special Combos', num:true, ask:COMBO_ASK, items:[['Dulce Hawaiana','Special Combo 1 · Dulce Hawaiana',135],['Tocino Crunchy','Special Combo 2 · Tocino Crunchy',135],['Burger Aguacate','Special Combo 3 · Burger Aguacate',135],['Champix','Special Combo 4 · Champix',135],['Aro Burger','Special Combo 5 · Aro Burger',135],['Arrachera','Special Combo 6 · Arrachera',135]]}
   ],
   [
-    {t:'Combo Hocho', items:[['D’Pavo','Combo Hocho D’Pavo'],['D’Res','Combo Hocho D’Res']]},
-    {t:'Combo Boneless', items:[['Boneless (Burger)','Combo Boneless (Burger)'],['Boneless (Orden 230 g)','Combo Boneless (Orden 230 g)']]}
+    {t:'Más combos', ask:COMBO_ASK, items:[['Combo Arrachera','Combo Arrachera',155],['Combo Doble Carne','Combo Doble Carne',165]]},
+    {t:'Combos Hot Dog', ask:COMBO_ASK, items:[['Hot Dog Pavo','Combo Hot Dog de pavo',115],['Hot Dog Res','Combo Hot Dog de res',125]]}
   ]
 ];
+// Precio de cada artículo y qué hay que preguntarle al cliente (salsa, guarnición, bebida)
+var PRICE = {'Mega Burger':155,'Combo Mega Burger':205,'Combo Familiar de boneless':499},
+    ASK = {'Combo Mega Burger':{q:'¿Qué refresco?'},'Combo Familiar de boneless':{q:'Elige 3 salsas',chips:SALSAS}};
+[MENU,BONELESS,COMBOS].forEach(function(cols){ cols.forEach(function(col){ col.forEach(function(cat){ cat.items.forEach(function(it){
+  PRICE[it[1]] = it[2]; if(cat.ask) ASK[it[1]] = cat.ask;
+}); }); }); });
 
 function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 function stepper(name){
@@ -628,19 +717,20 @@ function stepper(name){
 }
 function rows(cat){
   return cat.items.map(function(it,i){
-    return '<li class="row'+(cat.big?' hero-combo':'')+'">'+(cat.num?'<span class="num">'+(i+1)+'</span>':'')+
-      '<span>'+it[0]+'</span><span class="lead-dots"></span>'+stepper(it[1])+'</li>';
+    return '<li class="row">'+(cat.num?'<span class="num">'+(i+1)+'</span>':'')+
+      '<span>'+it[0]+'</span><span class="lead-dots"></span><b class="cost">$'+it[2]+'</b>'+stepper(it[1])+'</li>';
   }).join('');
 }
 function build(cols, target, wrapCat){
   document.getElementById(target).innerHTML = cols.map(function(col){
     return '<div class="'+(wrapCat?'paper-col':'')+'">'+col.map(function(cat){
-      var body = '<h3>'+cat.t+'</h3><ul>'+rows(cat)+'</ul>'+(cat.note?'<p class="note">'+cat.note+'</p>':'');
+      var body = (cat.t?'<h3>'+cat.t+'</h3>':'')+'<ul>'+rows(cat)+'</ul>'+(cat.note?'<p class="note">'+cat.note+'</p>':'');
       return wrapCat ? '<div class="cat">'+body+'</div>' : body;
     }).join('')+'</div>';
   }).join('');
 }
 build(MENU,'menu-grid',true);
+build(BONELESS,'boneless-grid',false);
 build(COMBOS,'combo-grid',false);
 
 // Pedido
@@ -650,8 +740,15 @@ var listEl = document.getElementById('order-list'), countEl = document.getElemen
     toggleEl = document.getElementById('order-toggle');
 function change(name, d){
   cart[name] = Math.max(0,(cart[name]||0)+d);
+  if(d>0 && ASK[name] && !(name in notes)) notes[name] = '';
   if(!cart[name]){ delete cart[name]; delete notes[name]; }
   render(name);
+}
+function sum(){ return Object.keys(cart).reduce(function(t,n){ return t + cart[n]*PRICE[n]; },0); }
+function hasChip(n,c){ return (notes[n]||'').split(',').some(function(x){ return clean(x)===c; }); }
+function chips(n){
+  var a = ASK[n]; if(!a || !a.chips) return '';
+  return '<div class="chips">'+a.chips.map(function(c){ return '<button data-chip="'+esc(c)+'" data-n="'+esc(n)+'" aria-pressed="'+hasChip(n,c)+'">'+esc(c)+'</button>'; }).join('')+'</div>';
 }
 function render(changed){
   var names = Object.keys(cart), total = 0;
@@ -662,13 +759,15 @@ function render(changed){
     if(changed && q.dataset.n===changed && v){ q.classList.remove('pop'); void q.offsetWidth; q.classList.add('pop'); }
   });
   listEl.innerHTML = names.map(function(n){
-    return '<li class="item"><div class="row"><span>'+esc(n)+'</span><span class="lead-dots"></span>'+
+    return '<li class="item"><div class="row"><span>'+esc(n)+'</span><span class="lead-dots"></span><b class="cost">$'+cart[n]*PRICE[n]+'</b>'+
       '<span class="qty" data-n="'+esc(n)+'" data-q="'+cart[n]+'"><button class="minus" aria-label="Quitar uno: '+esc(n)+'">−</button><b>'+cart[n]+'</b><button class="plus" aria-label="Agregar: '+esc(n)+'">+</button></span></div>'+
       (n in notes
-        ? '<input class="note-in" data-n="'+esc(n)+'" type="text" maxlength="80" value="'+esc(notes[n])+'" placeholder="Ej. sin cebolla, sin jitomate" aria-label="Indicaciones para '+esc(n)+'">'
+        ? chips(n)+'<input class="note-in" data-n="'+esc(n)+'" type="text" maxlength="120" value="'+esc(notes[n])+'" placeholder="'+(ASK[n]?esc(ASK[n].q)+' ¿Algún cambio?':'Ej. sin cebolla, sin jitomate')+'" aria-label="Indicaciones para '+esc(n)+'">'
         : '<button class="note-btn" data-note="'+esc(n)+'">+ ¿Quitar o cambiar algo?</button>')+'</li>';
   }).join('');
   countEl.textContent = total;
+  document.getElementById('order-total').textContent = '$'+sum();
+  document.getElementById('bar-total').textContent = '$'+sum();
   if(changed){ countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop'); }
   document.body.classList.toggle('has-order', total>0);
   if(!total){ orderEl.classList.remove('open'); toggleEl.setAttribute('aria-expanded','false'); }
@@ -682,10 +781,10 @@ function mode(){ var r = document.querySelector('input[name="o-mode"]:checked');
 function updateLink(){
   var names = Object.keys(cart);
   if(!names.length){ sendEl.href = WA + encodeURIComponent('¡Hola Mr. Jelly! Quiero hacer un pedido'); return; }
-  var m = mode(), msg = '¡Hola Mr. Jelly! Quiero pedir:\n' + names.map(function(n){ var t = clean(notes[n]||''); return '• '+cart[n]+' × '+n + (t ? ' ('+t+')' : ''); }).join('\n') +
-    '\n\nNombre: ' + clean(nameEl.value) + '\nPedido: ' + m +
+  var m = mode(), msg = '¡Hola Mr. Jelly! Quiero pedir:\n' + names.map(function(n){ var t = clean(notes[n]||''); return '• '+cart[n]+' × '+n + (t ? ' ('+t+')' : '') + ' - $'+cart[n]*PRICE[n]; }).join('\n') +
+    '\n\nTotal: $' + sum() + (m==='A domicilio' ? ' (sin envío)' : '') + '\n\nNombre: ' + clean(nameEl.value) + '\nPedido: ' + m +
     (m==='A domicilio' ? '\nDirección: ' + clean(addrEl.value) : '') +
-    '\n\n¿Me confirman el total, porfa?';
+    '\n\n¿Me confirman mi pedido, porfa?';
   sendEl.href = WA + encodeURIComponent(msg);
 }
 function missing(){
@@ -696,11 +795,11 @@ function missing(){
 }
 function clearError(){ errEl.hidden = true; document.querySelectorAll('.invalid').forEach(function(x){ x.classList.remove('invalid'); }); }
 document.getElementById('order-form').addEventListener('input', function(){
-  addrWrap.hidden = mode() !== 'A domicilio';
+  addrWrap.hidden = document.getElementById('total-note').hidden = mode() !== 'A domicilio';
   clearError(); updateLink();
 });
 document.getElementById('order-form').addEventListener('change', function(){
-  addrWrap.hidden = mode() !== 'A domicilio';
+  addrWrap.hidden = document.getElementById('total-note').hidden = mode() !== 'A domicilio';
   clearError(); updateLink();
 });
 sendEl.addEventListener('click', function(e){
@@ -727,6 +826,16 @@ toggleEl.addEventListener('click', function(){
 document.getElementById('order-clear').addEventListener('click', function(){ cart = {}; notes = {}; render(); });
 // Indicaciones por producto
 listEl.addEventListener('click', function(e){
+  var c = e.target.closest('[data-chip]');
+  if(c){
+    var cn = c.dataset.n, v = c.dataset.chip, on = hasChip(cn,v);
+    var parts = (notes[cn]||'').split(',').map(clean).filter(function(x){ return x && x!==v; });
+    if(!on) parts.push(v);
+    notes[cn] = parts.join(', ');
+    c.setAttribute('aria-pressed', !on);
+    c.closest('.item').querySelector('.note-in').value = notes[cn];
+    return updateLink();
+  }
   var b = e.target.closest('[data-note]');
   if(!b) return;
   var n = b.dataset.note;
@@ -736,7 +845,9 @@ listEl.addEventListener('click', function(e){
 });
 listEl.addEventListener('input', function(e){
   if(!e.target.classList.contains('note-in')) return;
-  notes[e.target.dataset.n] = e.target.value;
+  var n = e.target.dataset.n;
+  notes[n] = e.target.value;
+  e.target.closest('.item').querySelectorAll('[data-chip]').forEach(function(c){ c.setAttribute('aria-pressed', hasChip(n,c.dataset.chip)); });
   updateLink();
 });
 
